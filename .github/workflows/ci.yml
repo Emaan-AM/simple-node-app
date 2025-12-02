@@ -1,0 +1,33 @@
+name: CI Test
+
+# Trigger the workflow on every push
+on:
+  push:
+    branches:
+      - main   # or your default branch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout the code
+      - uses: actions/checkout@v3
+
+      # Step 2: Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # Step 4: Run tests (or lint)
+      - name: Run tests
+        run: npm test
+
+      # Optional: Build Docker image
+      - name: Build Docker image
+        run: docker build -t kube-lab-app:ci .
